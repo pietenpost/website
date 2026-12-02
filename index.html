@@ -4,6 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#9E1B1B" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="format-detection" content="telephone=no" />
   <meta name="description" content="PietenPost — Officiële Track &amp; Trace voor Familie Duin." />
   <title>PietenPost — Officiële Track &amp; Trace</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='6' fill='%239E1B1B'/%3E%3Cpath d='M18 5L26 12L23.5 18H12.5L10 12L18 5Z' fill='none' stroke='%23EAD196' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M18 8.5V15.5M14.5 12H21.5' stroke='%23EAD196' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M9 21L18 18L27 21V29L18 32L9 29V21Z' fill='none' stroke='%23EAD196' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E" />
@@ -37,6 +39,7 @@
     html {
       -webkit-tap-highlight-color: transparent;
       background-color: var(--bg-page);
+      overscroll-behavior-y: none;
     }
 
     body {
@@ -45,6 +48,10 @@
       color: var(--ink-primary);
       -webkit-font-smoothing: antialiased;
       padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    button, input {
+      touch-action: manipulation;
     }
 
     .font-serif-sint {
@@ -99,6 +106,8 @@
       background-color: #FFFFFF;
       border: 1px solid #D5CEC4;
       color: var(--ink-primary);
+      -webkit-appearance: none;
+      appearance: none;
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
     .postal-input:focus {
@@ -152,10 +161,10 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-[100dvh] flex flex-col">
 
   <!-- Eenvoudige, rustige kopbalk -->
-  <header class="bg-[#9E1B1B] text-white sticky top-0 z-30">
+  <header class="bg-[#9E1B1B] text-white sticky top-0 z-30" style="padding-top: env(safe-area-inset-top);">
     <div class="max-w-lg mx-auto px-4 sm:px-5 h-16 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <div class="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
@@ -180,7 +189,7 @@
       <button
         id="changeCodeBtn"
         type="button"
-        class="hidden min-h-[36px] text-xs font-medium bg-white/12 hover:bg-white/20 text-white px-3 py-1.5 rounded-lg cursor-pointer transition shrink-0"
+        class="hidden min-h-[38px] text-xs font-medium bg-white/12 hover:bg-white/20 text-white px-3 py-1.5 rounded-lg cursor-pointer transition shrink-0"
       >
         Andere code
       </button>
@@ -213,8 +222,10 @@
               id="trackingInput"
               type="text"
               autocomplete="off"
+              autocorrect="off"
               autocapitalize="characters"
               spellcheck="false"
+              enterkeyhint="go"
               placeholder="Bijv. PIET-0000"
               class="postal-input w-full min-h-[50px] px-4 py-3 rounded-lg text-base sm:text-lg font-mono-label font-semibold tracking-wider uppercase placeholder:normal-case placeholder:font-normal placeholder:tracking-normal placeholder:text-[#9A9288]"
             />
@@ -514,8 +525,10 @@
             id="codeInput"
             type="text"
             autocomplete="off"
+            autocorrect="off"
             autocapitalize="characters"
             spellcheck="false"
+            enterkeyhint="done"
             class="postal-input w-full min-h-[52px] px-4 py-3 rounded-lg text-[19px] font-mono-label font-semibold tracking-[0.16em] uppercase text-center placeholder:normal-case placeholder:font-normal placeholder:tracking-normal placeholder:text-base placeholder:text-[#9A9288]"
             placeholder="Typ hier de code..."
           />
@@ -568,16 +581,16 @@
           </p>
         </div>
 
-        <!-- Afleverfoto -->
+        <!-- Afleverfoto (wordt pas slim voorgeladen richting het einde voor snelle mobiele start) -->
         <div class="space-y-2">
           <div class="text-xs font-medium uppercase tracking-wider text-[#847C73]">
             Afleverfoto
           </div>
-          <div class="rounded-xl overflow-hidden bg-[#F4F1EC] border border-[#E6E1D9] flex items-center justify-center relative">
+          <div class="rounded-xl overflow-hidden bg-[#F4F1EC] border border-[#E6E1D9] flex items-center justify-center relative min-h-[160px]">
             <img
               id="deliveryPhotoImg"
-              src="foto.jpeg"
-              loading="eager"
+              loading="lazy"
+              decoding="async"
               class="w-full max-h-[420px] object-contain block cursor-zoom-in"
               alt="Afleverfoto van Pakjespiet"
               title="Tik om te vergroten"
@@ -585,7 +598,7 @@
             <button
               id="zoomPhotoBtn"
               type="button"
-              class="absolute bottom-3 right-3 bg-[#1F1C19]/75 hover:bg-[#1F1C19] text-white text-xs font-medium px-3 py-1.5 rounded-lg cursor-pointer transition flex items-center gap-1.5"
+              class="absolute bottom-3 right-3 min-h-[36px] bg-[#1F1C19]/75 hover:bg-[#1F1C19] text-white text-xs font-medium px-3 py-1.5 rounded-lg cursor-pointer transition flex items-center gap-1.5"
               aria-label="Afleverfoto vergroten"
             >
               <svg class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -623,7 +636,7 @@
         <button
           id="restartBtn"
           type="button"
-          class="btn-paper w-full min-h-[44px] py-2.5 rounded-lg text-sm font-medium cursor-pointer"
+          class="btn-paper w-full min-h-[48px] py-3 rounded-lg text-sm font-medium cursor-pointer"
         >
           Opnieuw beginnen
         </button>
@@ -635,7 +648,8 @@
   <!-- Volledig scherm Afleverfoto (Lightbox) -->
   <div
     id="photoLightbox"
-    class="hidden fixed inset-0 z-50 bg-[#1F1C19]/90 flex flex-col items-center justify-center p-4"
+    class="hidden fixed inset-0 z-50 bg-[#1F1C19]/92 flex flex-col items-center justify-center p-4"
+    style="padding-top: max(1rem, env(safe-area-inset-top)); padding-bottom: max(1rem, env(safe-area-inset-bottom));"
     role="dialog"
     aria-modal="true"
     aria-label="Afleverfoto vergroot"
@@ -643,14 +657,16 @@
     <button
       id="closeLightboxBtn"
       type="button"
-      class="absolute top-4 right-4 min-h-[40px] px-3.5 py-2 rounded-lg bg-white text-[#1F1C19] text-xs font-semibold cursor-pointer"
+      class="absolute right-4 min-h-[44px] px-4 py-2 rounded-lg bg-white text-[#1F1C19] text-sm font-semibold cursor-pointer shadow"
+      style="top: max(1rem, env(safe-area-inset-top));"
       aria-label="Sluiten"
     >
       Sluiten &times;
     </button>
     <img
       id="lightboxImg"
-      class="max-w-full max-h-[84vh] object-contain rounded-lg shadow-xl"
+      class="max-w-full max-h-[82dvh] object-contain rounded-lg shadow-xl"
+      style="touch-action: pinch-zoom;"
       alt="Afleverfoto vergroot"
     />
     <div id="lightboxCaption" class="text-xs text-white/80 mt-3 text-center"></div>
@@ -668,7 +684,8 @@
       'use strict';
 
       const STATE_COOKIE_NAME = 'pietenpost_progress_v1';
-      const STATE_MAX_AGE_SECONDS = 60 * 60 * 24 * 14; // 14 dagen
+      const STATE_MAX_AGE_SECONDS = 60 * 60; // 1 uur (blijft bij refresh, maar start na 1 uur weer op 0)
+      const STATE_TTL_MS = STATE_MAX_AGE_SECONDS * 1000;
 
       // Standaardteksten (worden automatisch overschreven door teksten.txt)
       const DEFAULT_TEXTS = {
@@ -753,12 +770,13 @@
       let challenges = buildChallenges(texts);
       let validTrackingClean = cleanCode(texts.ZENDINGNUMMER);
 
-      // Applicatiestatus (wordt continu bewaard in cookie + localStorage)
+      // Applicatiestatus (wordt continu bewaard in cookie + localStorage, verloopt na 1 uur)
       let currentView = 'lookup';
       let currentStep = 0;
       let unlocked = false;
       let isAdvancing = false;
       let draftCode = '';
+      let sessionExpiresAt = 0;
       let restartConfirmPending = false;
       let restartConfirmTimer = null;
 
@@ -877,16 +895,27 @@
       }
 
       function saveProgress(override) {
+        const nextExpiresAt = (override && typeof override.expiresAt === 'number')
+          ? override.expiresAt
+          : (Date.now() + STATE_TTL_MS);
+        const remainingSeconds = Math.floor((nextExpiresAt - Date.now()) / 1000);
+        if (remainingSeconds <= 0) {
+          clearSavedProgress();
+          return;
+        }
+        sessionExpiresAt = nextExpiresAt;
+
         const payload = Object.assign({
           code: validTrackingClean,
           view: currentView === 'loading' ? (unlocked ? 'reveal' : 'overview') : currentView,
           step: currentStep,
           unlocked: unlocked,
-          draft: draftCode
+          draft: draftCode,
+          expiresAt: nextExpiresAt
         }, override || {});
 
         const serialized = JSON.stringify(payload);
-        writeCookie(STATE_COOKIE_NAME, serialized, STATE_MAX_AGE_SECONDS);
+        writeCookie(STATE_COOKIE_NAME, serialized, remainingSeconds);
         try {
           localStorage.setItem(STATE_COOKIE_NAME, serialized);
         } catch (err) {
@@ -908,17 +937,24 @@
         try {
           const data = JSON.parse(raw);
           if (!data || typeof data !== 'object') return null;
+          // Automatisch verlopen na 1 uur (wist zowel cookie als localStorage)
+          if (!data.expiresAt || typeof data.expiresAt !== 'number' || Date.now() > data.expiresAt) {
+            clearSavedProgress();
+            return null;
+          }
           // Alleen herstellen als het om hetzelfde zendingnummer gaat
           if (data.code && cleanCode(data.code) !== validTrackingClean) {
             return null;
           }
           return data;
         } catch (err) {
+          clearSavedProgress();
           return null;
         }
       }
 
       function clearSavedProgress() {
+        sessionExpiresAt = 0;
         deleteCookie(STATE_COOKIE_NAME);
         try {
           localStorage.removeItem(STATE_COOKIE_NAME);
@@ -1032,13 +1068,9 @@
         photoCaptionDisplay.textContent = texts.AFLEVERFOTO_BIJSCHRIFT;
         signatureSubtitleDisplay.textContent = texts.HANDTEKENING_SUBTITEL;
 
-        // Afleverfoto uit de repository laden (standaard foto.jpeg)
-        const photoFile = texts.AFLEVERFOTO || 'foto.jpeg';
-        if (deliveryPhotoImg.getAttribute('src') !== photoFile) {
-          deliveryPhotoImg.classList.remove('hidden');
-          zoomPhotoBtn.classList.remove('hidden');
-          noPhotoPlaceholder.classList.add('hidden');
-          deliveryPhotoImg.src = photoFile;
+        // Afleverfoto pas laden wanneer nodig (opdracht 5/6 of eindscherm) voor directe start op mobiel
+        if (currentView === 'reveal' || (currentView === 'verify' && currentStep >= 4)) {
+          ensurePhotoLoaded();
         }
 
         // Als ZENDINGNUMMER veranderd is in teksten.txt, check of opgeslagen voortgang nog bij deze code hoort
@@ -1049,8 +1081,22 @@
         }
       }
 
+      /**
+       * Laadt de afleverfoto pas op het juiste moment (voorkomt 3+ MB download bij eerste bezoek).
+       */
+      function ensurePhotoLoaded() {
+        const photoFile = texts.AFLEVERFOTO || 'foto.jpeg';
+        if (deliveryPhotoImg.getAttribute('src') !== photoFile) {
+          deliveryPhotoImg.classList.remove('hidden');
+          zoomPhotoBtn.classList.remove('hidden');
+          noPhotoPlaceholder.classList.add('hidden');
+          deliveryPhotoImg.src = photoFile;
+        }
+      }
+
       // Foutafhandeling als de afleverfoto niet gevonden kan worden
       deliveryPhotoImg.addEventListener('error', function () {
+        if (!deliveryPhotoImg.getAttribute('src')) return;
         deliveryPhotoImg.classList.add('hidden');
         zoomPhotoBtn.classList.add('hidden');
         noPhotoPlaceholder.classList.remove('hidden');
@@ -1111,9 +1157,11 @@
         } else if (name === 'verify') {
           changeCodeBtn.classList.remove('hidden');
           renderChallenge(Boolean(opts.preserveDraft));
+          if (currentStep >= 4) ensurePhotoLoaded();
           verifyView.classList.remove('hidden');
         } else if (name === 'reveal') {
           syncStatusHeader();
+          ensurePhotoLoaded();
           changeCodeBtn.classList.remove('hidden');
           revealView.classList.remove('hidden');
         }
@@ -1221,6 +1269,7 @@
         const parsedStep = parseInt(saved.step, 10);
         currentStep = Number.isFinite(parsedStep) ? Math.min(Math.max(0, parsedStep), maxStep) : 0;
         draftCode = typeof saved.draft === 'string' ? saved.draft : '';
+        sessionExpiresAt = typeof saved.expiresAt === 'number' ? saved.expiresAt : (Date.now() + STATE_TTL_MS);
         syncStatusHeader();
 
         let targetView = saved.view;
@@ -1318,6 +1367,7 @@
         e.preventDefault();
         const cleaned = cleanCode(trackingInput.value);
         if (cleaned === validTrackingClean) {
+          trackingInput.blur();
           lookupError.classList.add('hidden');
           loadingCodeLabel.textContent = texts.ZENDINGNUMMER;
           // Bewaar direct dat de bezorgcode geldig was
@@ -1364,6 +1414,7 @@
 
         if (cleaned === ch.answer) {
           isAdvancing = true;
+          codeInput.blur();
           if (codeSubmitBtn) codeSubmitBtn.disabled = true;
 
           codeFeedback.className = 'px-3.5 py-2.5 rounded-lg text-sm font-medium text-center bg-[#EEF6F1] text-[#14532E] border border-[#CBE5D5] anim-pop';
@@ -1373,6 +1424,11 @@
 
           const nextStep = currentStep + 1;
           verifyBarFill.style.width = ((nextStep / challenges.length) * 100) + '%';
+
+          // Laad de afleverfoto vast stilletjes vooraf richting het einde
+          if (nextStep >= 4) {
+            ensurePhotoLoaded();
+          }
 
           // Sla de nieuwe voortgang DIRECT op (zelfs als de pagina tijdens de overgang wordt ververst!)
           draftCode = '';
@@ -1400,19 +1456,40 @@
         }
       });
 
-      // Extra vangnet bij wegklikken of afsluiten van het tabblad
+      // Extra vangnet bij wegklikken/terugkeren: verlengt de 1-uur vervaltijd NIET en reset direct als 1 uur voorbij is
       window.addEventListener('pagehide', function () {
-        if (currentView !== 'lookup' || currentStep > 0 || unlocked) {
-          saveProgress();
+        if ((currentView !== 'lookup' || currentStep > 0 || unlocked) && sessionExpiresAt > Date.now()) {
+          saveProgress({ expiresAt: sessionExpiresAt });
         }
       });
       document.addEventListener('visibilitychange', function () {
-        if (document.visibilityState === 'hidden' && (currentView !== 'lookup' || currentStep > 0 || unlocked)) {
-          saveProgress();
+        if (document.visibilityState === 'hidden') {
+          if ((currentView !== 'lookup' || currentStep > 0 || unlocked) && sessionExpiresAt > Date.now()) {
+            saveProgress({ expiresAt: sessionExpiresAt });
+          }
+        } else if (document.visibilityState === 'visible') {
+          if (sessionExpiresAt && Date.now() > sessionExpiresAt) {
+            sessionExpiresAt = 0;
+            clearSavedProgress();
+            restoreState();
+          }
         }
       });
 
-      // Initialisatie: herstel direct eventuele opgeslagen voortgang en laad teksten.txt
+      // Handige snelle reset via ?reset=1 (bijv. direct na testen)
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('reset') === '1') {
+          clearSavedProgress();
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState(null, '', window.location.pathname);
+          }
+        }
+      } catch (err) {
+        // Negeer
+      }
+
+      // Initialisatie: herstel direct eventuele opgeslagen voortgang (max. 1 uur oud) en laad teksten.txt
       applyTexts();
       restoreState();
       loadTekstenFile();
