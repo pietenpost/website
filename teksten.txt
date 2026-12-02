@@ -17,7 +17,7 @@
 # 1. BELANGRIJKSTE INSTELLINGEN (VERSTOPPLEK, BERICHT & FOTO)
 # ------------------------------------------------------------------------------
 ONTVANGERS: Familie Duin
-VERSTOPPLEK: In de schuur, achter de fietsen
+VERSTOPPLEK: Op zolder in de garage
 BERICHT_PIET: "Ik heb hard aangeklopt, maar niemand deed open! De zakken cadeaus waren flink zwaar, dus ik heb ze goed verstopt voor Familie Duin. Veel plezier met uitpakken!" — Pakjespiet (#05)
 AFLEVERFOTO: foto.jpeg
 AFLEVERFOTO_BIJSCHRIFT: Afleverfoto gemaakt door Pakjespiet (#05) · 14:02
@@ -71,27 +71,27 @@ STAP_5_TEKST: Doe 6 korte opdrachten en vul de codes in. Zo weet Piet zeker dat 
 # 5. DE 6 OPDRACHTEN & ANTWOORDCODES
 # ------------------------------------------------------------------------------
 OPDRACHT_1_TITEL: De verscheurde pakbon
-OPDRACHT_1_TEKST: Leg de stukjes van de verscheurde pakbon weer goed aan elkaar. Ergens op de pakbon staat een 4-cijferige pakboncode. Typ dat getal hieronder in.
+OPDRACHT_1_TEKST: Pakjespiet heeft per ongeluk de pakbon verscheurd en de stukjes in de papierbak gegooid! Zoek alle stukjes op en leg ze weer aan elkaar. Ergens op de pakbon staat een 4-cijferige pakboncode. Typ dat getal hieronder in.
 OPDRACHT_1_CODE: 5120
 
 OPDRACHT_2_TITEL: Het gekke briefje van Piet
-OPDRACHT_2_TEKST: Pakjespiet heeft het geheime briefje op bewijsstuk #2 wel heel gek opgeschreven! Hoe kunnen jullie dit bericht toch gewoon lezen? Typ het geheime codewoord hieronder in.
+OPDRACHT_2_TEKST: Kijk eens in de droger — daar heeft Pakjespiet bewijsstuk #2 verstopt! Hij heeft het geheime briefje wel heel gek opgeschreven. Hoe kunnen jullie dit bericht toch gewoon lezen? Typ het geheime codewoord hieronder in.
 OPDRACHT_2_CODE: SCHOORSTEEN
 
 OPDRACHT_3_TITEL: Zoek de 6 pepernoten-letters
-OPDRACHT_3_TEKST: In de kamer liggen 6 losse pepernoten-letters verstopt. Zoek ze alle 6 en leg ze op de goede volgorde. Welk woord krijg je?
+OPDRACHT_3_TEKST: Verspreid door de woonkamer liggen 6 losse pepernoten-letters verstopt. Zoek ze alle 6 en leg ze op de goede volgorde. Welk woord krijg je?
 OPDRACHT_3_CODE: PAKJES
 
 OPDRACHT_4_TITEL: De gesloten envelop
-OPDRACHT_4_TEKST: Pak de dichte envelop van Pakjespiet — maar let op: jullie mogen de envelop NIET openmaken! Hoe komen jullie er toch achter welke 4 cijfers erin zitten? Typ de 4 cijfers hieronder in.
+OPDRACHT_4_TEKST: Ga eens boven kijken onder een kussen — daar ligt een dichte envelop van Pakjespiet! Let op: jullie mogen de envelop NIET openmaken. Hoe komen jullie er toch achter welke 4 cijfers erin zitten? Typ de 4 cijfers hieronder in.
 OPDRACHT_4_CODE: 2026
 
 OPDRACHT_5_TITEL: Pepernoten tellen
-OPDRACHT_5_TEKST: Zoek het zakje met pepernoten en tel ze heel precies (nog niet opeten!). Hoeveel pepernoten zitten er in het zakje?
+OPDRACHT_5_TEKST: In de voorraadkast heeft Pakjespiet een zakje met pepernoten verstopt. Zoek het zakje en tel de pepernoten heel precies (nog niet opeten!). Hoeveel pepernoten zitten er in het zakje?
 OPDRACHT_5_CODE: 27
 
 OPDRACHT_6_TITEL: De laatste puzzel: de papieren rebus
-OPDRACHT_6_TEKST: Pak het grote rebus-blad van Pakjespiet met de 9 plaatjes. Los alle 9 stukjes op met potlood. Welke geheime code komt eruit? Typ die code hieronder in.
+OPDRACHT_6_TEKST: Loop even naar buiten — in de veranda ligt het grote rebus-blad van Pakjespiet met de 9 plaatjes! Los alle 9 stukjes op met potlood. Welke geheime code komt eruit? Typ die code hieronder in.
 OPDRACHT_6_CODE: PAKJESBOOT26
 
 
