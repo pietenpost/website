@@ -1086,11 +1086,13 @@
        */
       function ensurePhotoLoaded() {
         const photoFile = texts.AFLEVERFOTO || 'foto.jpeg';
-        if (deliveryPhotoImg.getAttribute('src') !== photoFile) {
+        const cacheBusted = photoFile + (photoFile.includes('?') ? '&' : '?') + 'v=20261205-2';
+        if (deliveryPhotoImg.dataset.loadedPhoto !== cacheBusted) {
+          deliveryPhotoImg.dataset.loadedPhoto = cacheBusted;
           deliveryPhotoImg.classList.remove('hidden');
           zoomPhotoBtn.classList.remove('hidden');
           noPhotoPlaceholder.classList.add('hidden');
-          deliveryPhotoImg.src = photoFile;
+          deliveryPhotoImg.src = cacheBusted;
         }
       }
 
